@@ -26,6 +26,13 @@ def omit_random_line(lines):
         if(random_index == i):
             lines[i] = ""
 
+def write_new_file(new_file, lines):
+    with open(new_file, "w") as f:
+        for i, j in enumerate(lines):
+            if lines[i] == lines[-1]:
+                f.write(j)
+            else:
+                f.write(j + "\n")
 
 def main():
     banner_text_one = "Original Text"
@@ -34,6 +41,7 @@ def main():
     banner_symbol_length = 40
     uppercase_threshold = 20
     lines = []
+    new_file = "modified_file.txt"
 
     #Setup the text file
     text_file = "ateam_Original.txt"
@@ -44,8 +52,6 @@ def main():
     display_banner(banner_text_one, banner_symbol, banner_symbol_length)
     print(text_content.read())
     text_content = open(text_file, accessMode)
-
-    
 
     #Divide text line-by-line as a list
     text_to_list(lines, text_content)
@@ -66,15 +72,9 @@ def main():
 
     #Write to new file
     print()
-    new_file = "modified_file.txt"
-    with open(new_file, "w") as f:
-        for i, j in enumerate(lines):
-            if lines[i] == lines[-1]:
-                f.write(j)
-            else:
-                f.write(j + "\n")
-    with open(new_file) as f:
-        print(f.read())
+    write_new_file(new_file, lines)
+    #with open(new_file) as f:
+        #print(f.read())
 
     
 
