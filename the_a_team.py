@@ -64,6 +64,18 @@ def main():
         print(f"{i}: {j}")
         i -= 1
 
+    #Write to new file
+    print()
+    new_file = "modified_file.txt"
+    with open(new_file, "w") as f:
+        for i, j in enumerate(lines):
+            if lines[i] == lines[-1]:
+                f.write(j)
+            else:
+                f.write(j + "\n")
+    with open(new_file) as f:
+        print(f.read())
+
     
 
 
