@@ -29,7 +29,7 @@ def omit_random_line(lines):
 def write_new_file(new_file, lines):
     with open(new_file, "w") as f:
         for i, j in enumerate(lines):
-            if lines[i] == lines[-1]:
+            if lines[i] == lines[-1]:#If i is the last index, don't add a "\n"
                 f.write(j)
             else:
                 f.write(j + "\n")
@@ -73,12 +73,6 @@ def main():
     #Write to new file
     print()
     write_new_file(new_file, lines)
-    #with open(new_file) as f:
-        #print(f.read())
-
     
-
-
-
 
 main()
