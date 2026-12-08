@@ -24,7 +24,7 @@ def omit_random_line(lines):
     random_index = random.randint(len(lines)-len(lines), len(lines)-index_margin)
     for i, j in enumerate(lines):
         if(random_index == i):
-            lines[i] = ""
+            lines[i] = "" #Makes random line blank
 
 def write_new_file(new_file, lines):
     with open(new_file, "w") as f:
@@ -71,7 +71,6 @@ def main():
         i -= 1
 
     #Write to new file
-    print()
     write_new_file(new_file, lines)
     
 
